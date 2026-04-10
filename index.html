@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GestaSocial - Gestao de Recursos do Terceiro Setor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Oxanium:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --primary-dark: #0e2f44;
+            --accent: #e67e22;
+            --accent-hover: #d35400;
+            --green: #27ae60;
+            --green-light: #2ecc71;
+            --bg-light: #f8f9fa;
+            --bg-section: #eef2f7;
+            --text-dark: #2c3e50;
+            --text-medium: #5a6c7d;
+            --text-light: #8899a6;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            transition: box-shadow 0.3s;
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--green), var(--primary-light));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Oxanium', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .logo-text span { color: var(--green); }
+
+        nav { display: flex; align-items: center; gap: 32px; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover { color: var(--primary); }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-light);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after { width: 100%; }
+
+        .btn-header {
+            background: var(--accent);
+            color: var(--white) !important;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-header:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-header::after { display: none !important; }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f5e9 50%, #fff8e1 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(39,174,96,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-content { flex: 1; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(39,174,96,0.1);
+            color: var(--green);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span { color: var(--green); }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-medium);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(230,126,34,0.35);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            color: var(--primary);
+            padding: 14px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--primary-light);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            flex: 1;
+            position: relative;
+        }
+
+        .hero-mockup {
+            width: 100%;
+            max-width: 560px;
+            position: relative;
+        }
+
+        .mockup-browser {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s;
+        }
+
+        .mockup-browser:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .mockup-bar {
+            background: var(--bg-section);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .mockup-dot:nth-child(1) { background: #ff5f57; }
+        .mockup-dot:nth-child(2) { background: #ffbd2e; }
+        .mockup-dot:nth-child(3) { background: #28ca41; }
+
+        .mockup-content {
+            padding: 24px;
+            background: linear-gradient(135deg, #eef2f7, #e8f5e9);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mockup-widget {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .mockup-widget-title {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mockup-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 60px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            border-radius: 4px 4px 0 0;
+            transition: height 0.5s;
+        }
+
+        .mockup-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .stat-mini {
+            text-align: center;
+        }
+
+        .stat-mini-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-mini-label {
+            font-size: 0.7rem;
+            color: var(--text-light);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 14px 18px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card.card-1 {
+            top: 20px;
+            right: -20px;
+            animation-delay: 0s;
+        }
+
+        .floating-card.card-2 {
+            bottom: 40px;
+            left: -20px;
+            animation-delay: 1.5s;
+        }
+
+        .floating-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--white);
+        }
+
+        .floating-text small { display: block; font-size: 0.7rem; color: var(--text-light); }
+        .floating-text strong { font-size: 0.85rem; color: var(--text-dark); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ===== BENEFICIOS ===== */
+        .benefits {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary-light);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            border: 1px solid #e8ecf1;
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .benefit-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+
+        .benefit-card:nth-child(1) .benefit-icon {
+            background: rgba(39,174,96,0.1);
+            color: var(--green);
+        }
+
+        .benefit-card:nth-child(2) .benefit-icon {
+            background: rgba(41,128,185,0.1);
+            color: var(--primary-light);
+        }
+
+        .benefit-card:nth-child(3) .benefit-icon {
+            background: rgba(230,126,34,0.1);
+            color: var(--accent);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .benefit-card p {
+            color: var(--text-medium);
+            font-size: 0.95rem;
+        }
+
+        /* ===== SOBRE ===== */
+        .about {
+            padding: 80px 0;
+            background: var(--bg-section);
+        }
+
+        .about .container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-visual { flex: 1; }
+
+        .about-img-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .about-img-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .about-img-card i {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .about-img-card:nth-child(1) i { color: var(--green); }
+        .about-img-card:nth-child(2) i { color: var(--primary-light); }
+        .about-img-card:nth-child(3) i { color: var(--accent); }
+        .about-img-card:nth-child(4) i { color: #8e44ad; }
+
+        .about-img-card h4 {
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .about-img-card p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .about-content { flex: 1; }
+
+        .about-content h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .about-content h2 span { color: var(--green); }
+
+        .about-content p {
+            color: var(--text-medium);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .about-list {
+            list-style: none;
+            margin: 24px 0;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            color: var(--text-medium);
+        }
+
+        .about-list li i {
+            color: var(--green);
+            margin-top: 4px;
+            font-size: 1rem;
+        }
+
+        /* ===== FUNCIONALIDADES ===== */
+        .features {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-light);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            background: var(--white);
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .feature-card:nth-child(1) .feature-icon { background: linear-gradient(135deg, var(--green), var(--green-light)); }
+        .feature-card:nth-child(2) .feature-icon { background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
+        .feature-card:nth-child(3) .feature-icon { background: linear-gradient(135deg, var(--accent), #f39c12); }
+        .feature-card:nth-child(4) .feature-icon { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+        .feature-card:nth-child(5) .feature-icon { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+        .feature-card:nth-child(6) .feature-icon { background: linear-gradient(135deg, #16a085, #1abc9c); }
+        .feature-card:nth-child(7) .feature-icon { background: linear-gradient(135deg, #2c3e50, #34495e); }
+        .feature-card:nth-child(8) .feature-icon { background: linear-gradient(135deg, #2980b9, #3498db); }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.88rem;
+            color: var(--text-medium);
+            line-height: 1.5;
+        }
+
+        /* ===== DIFERENCIAIS ===== */
+        .differentials {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+        }
+
+        .differentials .section-tag { color: var(--green-light); }
+        .differentials .section-header h2 { color: var(--white); }
+        .differentials .section-header p { color: rgba(255,255,255,0.7); }
+
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+
+        .diff-card {
+            text-align: center;
+            padding: 32px 20px;
+            border-radius: var(--radius);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .diff-card:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-4px);
+        }
+
+        .diff-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+            color: var(--green-light);
+        }
+
+        .diff-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .diff-card p {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.65);
+        }
+
+        /* ===== TRANSPARENCIA ===== */
+        .transparency {
+            padding: 80px 0;
+            background: var(--bg-section);
+        }
+
+        .transparency .container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .transparency-content { flex: 1; }
+
+        .transparency-content h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .transparency-content h2 span { color: var(--green); }
+
+        .transparency-content p {
+            color: var(--text-medium);
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+
+        .transparency-visual { flex: 1; }
+
+        .compliance-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .compliance-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--green);
+            transition: transform 0.3s;
+        }
+
+        .compliance-card:hover { transform: translateY(-4px); }
+
+        .compliance-card i {
+            font-size: 1.8rem;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .compliance-card h4 {
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .compliance-card p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+
+        /* ===== DEPOIMENTOS ===== */
+        .testimonials {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            border-radius: var(--radius);
+            padding: 32px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '\201C';
+            font-size: 4rem;
+            color: var(--green);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: serif;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--green), var(--primary-light));
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            color: var(--primary-dark);
+            padding: 16px 36px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        /* ===== CONTATO ===== */
+        .contact {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .contact .container {
+            display: flex;
+            gap: 60px;
+        }
+
+        .contact-info { flex: 1; }
+
+        .contact-info h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+
+        .contact-info > p {
+            color: var(--text-medium);
+            margin-bottom: 32px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-item-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(39,174,96,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-item-text h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .contact-item-text p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+
+        .contact-form { flex: 1; }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #dce1e8;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-light);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 120px; }
+
+        .form-row { display: flex; gap: 16px; }
+        .form-row .form-group { flex: 1; }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255,255,255,0.7);
+            padding: 48px 0 24px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 32px;
+        }
+
+        .footer-brand .logo-text { color: var(--white); }
+
+        .footer-brand p {
+            margin-top: 12px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        footer h4 {
+            color: var(--white);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li { margin-bottom: 8px; }
+
+        footer ul a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        footer ul a:hover { color: var(--green-light); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 1024px) {
+            .features-grid, .diff-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .menu-toggle { display: block; }
+
+            nav.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                padding: 24px;
+                box-shadow: var(--shadow);
+                gap: 16px;
+            }
+
+            .hero .container { flex-direction: column; text-align: center; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { margin: 0 auto 32px; }
+            .hero-buttons { justify-content: center; }
+            .hero-visual { max-width: 400px; margin: 0 auto; }
+
+            .benefits-grid,
+            .testimonials-grid { grid-template-columns: 1fr; }
+
+            .features-grid, .diff-grid { grid-template-columns: 1fr; }
+
+            .about .container,
+            .transparency .container,
+            .contact .container {
+                flex-direction: column;
+            }
+
+            .about-content, .transparency-content { text-align: center; }
+            .about-list li { justify-content: center; }
+
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .form-row { flex-direction: column; }
+
+            .section-header h2 { font-size: 1.7rem; }
+
+            .floating-card { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <div class="logo-text">Gesta<span>Social</span></div>
+            </a>
+            <nav id="mainNav">
+                <a href="#inicio">Inicio</a>
+                <a href="#sobre">Quem Somos</a>
+                <a href="#funcionalidades">Funcionalidades</a>
+                <a href="#transparencia">Transparencia</a>
+                <a href="#contato">Contato</a>
+                <a href="#demo" class="btn-header">Acessar Sistema</a>
+            </nav>
+            <button class="menu-toggle" onclick="document.getElementById('mainNav').classList.toggle('active')">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-leaf"></i> Tecnologia para o Terceiro Setor</div>
+                <h1>Gestao completa de <span>recursos</span> e prestacao de contas para o terceiro setor.</h1>
+                <p>Automatize processos, garanta transparencia e cumpra todas as obrigacoes legais com uma plataforma simples e integrada.</p>
+                <div class="hero-buttons">
+                    <a href="#contato" class="btn-primary">Solicite uma demonstracao <i class="fas fa-arrow-right"></i></a>
+                    <a href="#funcionalidades" class="btn-secondary"><i class="fas fa-play-circle"></i> Conheca as funcionalidades</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-mockup">
+                    <div class="mockup-browser">
+                        <div class="mockup-bar">
+                            <div class="mockup-dot"></div>
+                            <div class="mockup-dot"></div>
+                            <div class="mockup-dot"></div>
+                        </div>
+                        <div class="mockup-content">
+                            <div class="mockup-widget">
+                                <div class="mockup-widget-title">Repasses por Projeto</div>
+                                <div class="mockup-chart">
+                                    <div class="chart-bar" style="height:40%;background:var(--green)"></div>
+                                    <div class="chart-bar" style="height:65%;background:var(--primary-light)"></div>
+                                    <div class="chart-bar" style="height:85%;background:var(--green)"></div>
+                                    <div class="chart-bar" style="height:50%;background:var(--primary-light)"></div>
+                                    <div class="chart-bar" style="height:75%;background:var(--green)"></div>
+                                    <div class="chart-bar" style="height:90%;background:var(--accent)"></div>
+                                    <div class="chart-bar" style="height:60%;background:var(--primary-light)"></div>
+                                </div>
+                            </div>
+                            <div class="mockup-widget">
+                                <div class="mockup-widget-title">Resumo Geral</div>
+                                <div class="mockup-stats">
+                                    <div class="stat-mini">
+                                        <div class="stat-mini-value">24</div>
+                                        <div class="stat-mini-label">Projetos Ativos</div>
+                                    </div>
+                                    <div class="stat-mini">
+                                        <div class="stat-mini-value">R$ 1.2M</div>
+                                        <div class="stat-mini-label">Recursos Geridos</div>
+                                    </div>
+                                    <div class="stat-mini">
+                                        <div class="stat-mini-value">98%</div>
+                                        <div class="stat-mini-label">Conformidade</div>
+                                    </div>
+                                    <div class="stat-mini">
+                                        <div class="stat-mini-value">156</div>
+                                        <div class="stat-mini-label">Relatorios</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-card card-1">
+                        <div class="floating-icon" style="background:var(--green)"><i class="fas fa-check"></i></div>
+                        <div class="floating-text">
+                            <small>Prestacao de contas</small>
+                            <strong>Aprovada!</strong>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="floating-icon" style="background:var(--primary-light)"><i class="fas fa-shield-halved"></i></div>
+                        <div class="floating-text">
+                            <small>Dados</small>
+                            <strong>100% Seguros</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="benefits" id="beneficios">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fas fa-star"></i> Por que escolher o GestaSocial?</div>
+                <h2>Simplifique a gestao da sua organizacao</h2>
+                <p>Tudo o que voce precisa para gerenciar recursos, prestar contas e garantir transparencia em um so lugar.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>Adeus ao trabalho manual</h3>
+                    <p>Automatize a prestacao de contas e elimine planilhas complexas. Gere relatorios com poucos cliques.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-gears"></i></div>
+                    <h3>Gerencie e automatize</h3>
+                    <p>Controle projetos, repasses, atividades e obrigacoes de forma integrada e automatizada.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-scale-balanced"></i></div>
+                    <h3>Conformidade legal</h3>
+                    <p>Atenda a todas as exigencias do MROSC (Lei 13.019/2014) e demais marcos regulatorios do setor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-visual">
+                <div class="about-img-grid">
+                    <div class="about-img-card">
+                        <i class="fas fa-users"></i>
+                        <h4>+500 OSCs</h4>
+                        <p>Organizacoes atendidas</p>
+                    </div>
+                    <div class="about-img-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>+10 anos</h4>
+                        <p>De experiencia</p>
+                    </div>
+                    <div class="about-img-card">
+                        <i class="fas fa-handshake"></i>
+                        <h4>+200 Municipios</h4>
+                        <p>Parceiros pelo Brasil</p>
+                    </div>
+                    <div class="about-img-card">
+                        <i class="fas fa-award"></i>
+                        <h4>99.9%</h4>
+                        <p>Disponibilidade</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-content">
+                <div class="section-tag"><i class="fas fa-info-circle"></i> Quem Somos</div>
+                <h2>Transformando a <span>gestao social</span> com tecnologia</h2>
+                <p>O GestaSocial nasceu da necessidade de facilitar a gestao de recursos publicos repassados a organizacoes da sociedade civil. Nossa missao e tornar a prestacao de contas simples, transparente e acessivel.</p>
+                <p>Desenvolvemos uma plataforma completa que atende desde pequenas associacoes ate grandes fundacoes, sempre priorizando a conformidade legal e a facilidade de uso.</p>
+                <ul class="about-list">
+                    <li><i class="fas fa-check-circle"></i> Plataforma 100% em nuvem, sem instalacao</li>
+                    <li><i class="fas fa-check-circle"></i> Suporte especializado no terceiro setor</li>
+                    <li><i class="fas fa-check-circle"></i> Atualizacoes automaticas conforme legislacao</li>
+                    <li><i class="fas fa-check-circle"></i> Treinamento e capacitacao inclusa</li>
+                </ul>
+                <a href="#contato" class="btn-primary">Saiba mais <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUNCIONALIDADES -->
+    <section class="features" id="funcionalidades">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fas fa-puzzle-piece"></i> Funcionalidades</div>
+                <h2>Tudo que sua OSC precisa em uma plataforma</h2>
+                <p>Ferramentas completas para gestao de parcerias, recursos e prestacao de contas do terceiro setor.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-folder-open"></i></div>
+                    <h3>Gestao de Parcerias</h3>
+                    <p>Gerencie todas as suas parcerias e convenios em um so lugar, com controle total de prazos e documentos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-money-bill-transfer"></i></div>
+                    <h3>Controle de Repasses</h3>
+                    <p>Acompanhe repasses financeiros, parcelas e saldos em tempo real com dashboards intuitivos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h3>Plano de Trabalho</h3>
+                    <p>Elabore e acompanhe planos de trabalho com metas, etapas e indicadores de desempenho.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-signature"></i></div>
+                    <h3>Prestacao de Contas</h3>
+                    <p>Gere prestacoes de contas automatizadas, atendendo todos os requisitos legais.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Controle de Atividades</h3>
+                    <p>Registre e monitore todas as atividades dos projetos com fotos, relatorios e indicadores.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bell"></i></div>
+                    <h3>Alertas e Obrigacoes</h3>
+                    <p>Receba lembretes automaticos de prazos, obrigacoes e documentos pendentes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Relatorios Gerenciais</h3>
+                    <p>Dashboards e relatorios completos para tomada de decisao e acompanhamento de resultados.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Portal da Transparencia</h3>
+                    <p>Publique informacoes automaticamente no portal da transparencia, cumprindo a legislacao.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="differentials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fas fa-rocket"></i> Diferenciais</div>
+                <h2>Tecnologia que faz a diferenca</h2>
+                <p>Nossa plataforma foi projetada pensando nas necessidades reais do terceiro setor.</p>
+            </div>
+            <div class="diff-grid">
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-display"></i></div>
+                    <h3>Multitelas</h3>
+                    <p>Acesse de qualquer dispositivo: desktop, tablet ou smartphone.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>100% em Nuvem</h3>
+                    <p>Sem instalacao, sem servidores. Acesse de qualquer lugar com internet.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Seguranca SSL</h3>
+                    <p>Conexao criptografada e dados protegidos com os mais altos padroes.</p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Automatizado</h3>
+                    <p>Relatorios e prestacoes de contas gerados automaticamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSPARENCIA -->
+    <section class="transparency" id="transparencia">
+        <div class="container">
+            <div class="transparency-content">
+                <div class="section-tag"><i class="fas fa-eye"></i> Transparencia e Conformidade</div>
+                <h2>Em dia com o <span>MROSC</span> e a legislacao vigente</h2>
+                <p>O GestaSocial foi desenvolvido para garantir o cumprimento integral da Lei 13.019/2014 (MROSC - Marco Regulatorio das Organizacoes da Sociedade Civil) e demais normativas do terceiro setor.</p>
+                <p>Nossa plataforma gera automaticamente os documentos e relatorios exigidos pelos orgaos de controle, mantendo sua organizacao sempre em conformidade.</p>
+                <a href="#contato" class="btn-primary" style="margin-top: 16px;">Solicite uma demonstracao <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="transparency-visual">
+                <div class="compliance-cards">
+                    <div class="compliance-card">
+                        <i class="fas fa-gavel"></i>
+                        <h4>Lei 13.019/2014</h4>
+                        <p>Conformidade total com o Marco Regulatorio das OSCs</p>
+                    </div>
+                    <div class="compliance-card">
+                        <i class="fas fa-file-contract"></i>
+                        <h4>Prestacao de Contas</h4>
+                        <p>Documentacao automatizada para orgaos de controle</p>
+                    </div>
+                    <div class="compliance-card">
+                        <i class="fas fa-search"></i>
+                        <h4>Portal Transparencia</h4>
+                        <p>Publicacao automatica de informacoes ao cidadao</p>
+                    </div>
+                    <div class="compliance-card">
+                        <i class="fas fa-building-columns"></i>
+                        <h4>Integracao TCE</h4>
+                        <p>Compativel com os Tribunais de Contas estaduais</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag"><i class="fas fa-comments"></i> Depoimentos</div>
+                <h2>O que dizem nossos parceiros</h2>
+                <p>Organizacoes de todo o Brasil confiam no GestaSocial para gerenciar seus recursos e prestar contas.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">O GestaSocial transformou nossa forma de prestar contas. O que antes levava semanas, hoje fazemos em horas com total confianca na conformidade.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MC</div>
+                        <div>
+                            <div class="testimonial-name">Maria Costa</div>
+                            <div class="testimonial-role">Diretora - Associacao Vida Nova</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">A integracao com os orgaos de controle e incrivel. Nunca mais tivemos problemas com prazos ou documentacao faltante nas prestacoes de contas.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JS</div>
+                        <div>
+                            <div class="testimonial-name">Joao Santos</div>
+                            <div class="testimonial-role">Coordenador - Instituto Futuro</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">A plataforma e intuitiva e o suporte e excepcional. Recomendo para qualquer OSC que busca profissionalizar sua gestao de recursos.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AL</div>
+                        <div>
+                            <div class="testimonial-name">Ana Lima</div>
+                            <div class="testimonial-role">Gerente - Fundacao Esperanca</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Pronto para transformar a gestao da sua OSC?</h2>
+            <p>Agende uma demonstracao gratuita e descubra como o GestaSocial pode simplificar a gestao de recursos e a prestacao de contas da sua organizacao.</p>
+            <a href="#contato" class="btn-cta">Agendar demonstracao gratuita <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="contact-info">
+                <div class="section-tag"><i class="fas fa-envelope"></i> Contato</div>
+                <h2>Fale conosco</h2>
+                <p>Entre em contato e agende uma demonstracao. Nossa equipe esta pronta para ajudar sua organizacao.</p>
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-item-text">
+                        <h4>Telefone / WhatsApp</h4>
+                        <p>(11) 99999-9999</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-item-text">
+                        <h4>E-mail</h4>
+                        <p>contato@gestasocial.com.br</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-item-text">
+                        <h4>Horario de Atendimento</h4>
+                        <p>Segunda a Sexta, 8h as 18h</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nome completo</label>
+                            <input type="text" id="name" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="org">Organizacao</label>
+                            <input type="text" id="org" placeholder="Nome da OSC">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefone</label>
+                            <input type="tel" id="phone" placeholder="(00) 00000-0000">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" placeholder="Como podemos ajudar sua organizacao?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Enviar mensagem <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <div class="logo-text">Gesta<span>Social</span></div>
+                    </a>
+                    <p>Plataforma completa de gestao de recursos e prestacao de contas para organizacoes do terceiro setor.</p>
+                </div>
+                <div>
+                    <h4>Navegacao</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#sobre">Quem Somos</a></li>
+                        <li><a href="#funcionalidades">Funcionalidades</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Politica de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">LGPD</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Redes Sociais</h4>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 GestaSocial - Todos os Direitos Reservados
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('mainNav').classList.remove('active');
+                }
+            });
+        });
+
+        // Header shadow on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.style.boxShadow = window.scrollY > 10
+                ? '0 4px 20px rgba(0,0,0,0.1)'
+                : '0 2px 10px rgba(0,0,0,0.06)';
+        });
+
+        // Form handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            e.target.reset();
+        }
+
+        // Animate on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.benefit-card, .feature-card, .diff-card, .testimonial-card, .compliance-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
